@@ -1,0 +1,802 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #222;
+      min-height: 100vh;
+    }
+    img{
+      width: 200px;
+      margin-left: 160px;
+    }
+    /* ========== TOP NAVBAR ========== */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      padding: 0 28px;
+      height: 60px;
+      border-bottom: 1px solid #e0e0e0;
+      position:fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+    /* .button  btn-book{
+     margin-left: 500px;
+    } */
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #222;
+      letter-spacing: 1px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: #e02020;
+      transform: rotate(45deg);
+      display: inline-block;
+      border-radius: 4px;
+    }
+
+    .logo-icon-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+    }
+
+    .btn-book {
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-book:hover {
+      background: #1251a3;
+    }
+
+    /* ========== LAYOUT ========== */
+    .app-body {
+      display: flex;
+      margin-top: 60px;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ========== SIDEBAR ========== */
+    .sidebar {
+      width: 180px;
+      min-width: 180px;
+      background: #fff;
+      border-right: 1px solid #e0e0e0;
+      padding: 20px 0;
+      position: fixed;
+      top: 60px;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.25s;
+      overflow: hidden;
+      z-index: 90;
+    }
+
+    .sidebar.collapsed {
+      width: 52px;
+      min-width: 52px;
+    }
+
+    .sidebar-toggle {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 14px 16px;
+      cursor: pointer;
+      color: #555;
+      font-size: 18px;
+      user-select: none;
+    }
+
+    .sidebar-toggle:hover {
+      color: #1565c0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px;
+      cursor: pointer;
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 0;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-item:hover {
+      background: #f0f4ff;
+      color: #1565c0;
+    }
+
+    .nav-item.active {
+      color: #1565c0;
+    }
+
+    .nav-item svg {
+      min-width: 20px;
+    }
+
+    .nav-label {
+      transition: opacity 0.2s;
+    }
+
+    .sidebar.collapsed .nav-label {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main-content {
+      margin-left: 180px;
+      flex: 1;
+      padding: 20px;
+      transition: margin-left 0.25s;
+    }
+
+    .main-content.shifted {
+      margin-left: 52px;
+    }
+
+    /* ========== PAGE VIEWS ========== */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ========== CALENDAR CARD ========== */
+    .calendar-card {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      overflow: hidden;
+    }
+
+    /* Calendar header controls */
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .cal-nav-btn {
+      background: none;
+      border: 1px solid #d0d0d0;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+    }
+
+    .cal-nav-btn:hover {
+      background: #f0f4ff;
+    }
+
+    .cal-date-display {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #333;
+      background: #f5f5f5;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      padding: 4px 10px;
+    }
+
+    .btn-today {
+      border: 1px solid #d0d0d0;
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .btn-today:hover {
+      background: #f0f4ff;
+    }
+
+    .btn-month {
+      border: 1px solid #d0d0d0;
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* Doctor name row */
+    .cal-doctor-row {
+      text-align: center;
+      padding: 8px 0;
+      color: #1565c0;
+      font-size: 14px;
+      font-weight: 500;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    /* Day headers */
+    .cal-days-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    .cal-day-name {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      padding: 8px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .cal-day-name.today-col {
+      color: #1565c0;
+    }
+
+    /* Calendar grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+    }
+
+    .cal-cell {
+      border-right: 1px solid #e8e8e8;
+      border-bottom: 1px solid #e8e8e8;
+      min-height: 100px;
+      padding: 6px;
+      vertical-align: top;
+      position: relative;
+    }
+
+    .cal-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .cal-date-num {
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .cal-date-num.other-month {
+      color: #aaa;
+    }
+
+    .cal-date-num.today-num {
+      background: #1565c0;
+      color: #fff;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    /* Appointment chip on calendar */
+    .appt-chip {
+      background: #4caf50;
+      color: #fff;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 11px;
+      margin-bottom: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 3px;
+      word-break: break-word;
+    }
+
+    .appt-chip .chip-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .appt-chip .chip-name {
+      font-weight: 600;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .appt-chip .chip-time {
+      font-size: 10px;
+      opacity: 0.9;
+    }
+
+    .chip-actions {
+      display: flex;
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    .chip-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      padding: 1px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      opacity: 0.85;
+    }
+
+    .chip-btn:hover {
+      opacity: 1;
+    }
+
+    /* ========== DASHBOARD PAGE ========== */
+    .dashboard-card {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      padding: 24px;
+    }
+
+    .dashboard-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 6px 10px;
+      background: #fff;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      width: 140px;
+      background: transparent;
+    }
+
+    .search-box svg {
+      color: #888;
+    }
+
+    .date-filter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 6px 10px;
+      background: #fff;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .date-filter input[type="date"] {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: #444;
+      background: transparent;
+    }
+
+    .dash-sep {
+      font-size: 14px;
+      color: #777;
+    }
+
+    .btn-update {
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-update:hover {
+      background: #1251a3;
+    }
+
+    /* Table */
+    .appt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .appt-table th {
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      padding: 10px 12px;
+      border-bottom: 2px solid #e8e8e8;
+      white-space: nowrap;
+    }
+
+    .appt-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f0f0f0;
+      vertical-align: middle;
+    }
+
+    .appt-table tbody tr:hover {
+      background: #f9f9f9;
+    }
+
+    .link-blue {
+      color: #1565c0;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .link-blue:hover {
+      text-decoration: underline;
+    }
+
+    .link-time {
+      color: #1565c0;
+      font-size: 13px;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-edit-row {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #1565c0;
+      font-size: 16px;
+      padding: 2px;
+    }
+
+    .btn-edit-row:hover {
+      color: #0d47a1;
+    }
+
+    .btn-del-row {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #e53935;
+      font-size: 16px;
+      padding: 2px;
+    }
+
+    .btn-del-row:hover {
+      color: #b71c1c;
+    }
+
+    .empty-row td {
+      height: 42px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px 28px 22px;
+      width: 520px;
+      max-width: 96vw;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #888;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: #333;
+    }
+
+    /* Form grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .field-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 9px 10px;
+      background: #fff;
+    }
+
+    .field-wrap.error {
+      border-color: #e53935;
+    }
+
+    .field-wrap svg,
+    .field-wrap .field-icon {
+      color: #555;
+      min-width: 18px;
+    }
+
+    .field-wrap select,
+    .field-wrap input {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      width: 100%;
+      background: transparent;
+      color: #333;
+    }
+
+    .field-wrap select option[value=""] {
+      color: #aaa;
+    }
+
+    .err-msg {
+      color: #e53935;
+      font-size: 11px;
+      margin-top: 3px;
+      min-height: 14px;
+    }
+
+    .reason-wrap {
+      grid-column: 1 / -1;
+    }
+
+    .reason-label {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .reason-textarea {
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+      min-height: 70px;
+      font-family: inherit;
+      color: #333;
+    }
+
+    .reason-textarea:focus {
+      border-color: #1565c0;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-cancel {
+      border: 1px solid #ccc;
+      background: #fff;
+      padding: 8px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .btn-cancel:hover {
+      background: #f5f5f5;
+    }
+
+    .btn-save {
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      padding: 8px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-save:hover {
+      background: #1251a3;
+    }
+
+    /* ========== VIEW DETAIL MODAL ========== */
+    .detail-row {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+    }
+
+    .detail-label {
+      color: #777;
+      min-width: 110px;
+      font-size: 13px;
+    }
+
+    .detail-val {
+      color: #222;
+      font-weight: 500;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 52px;
+        min-width: 52px;
+      }
+
+      .sidebar .nav-label {
+        display: none;
+      }
+
+      .main-content {
+        margin-left: 52px;
+      }
+
+      .main-content.shifted {
+        margin-left: 52px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cal-cell {
+        min-height: 60px;
+        padding: 3px;
+      }
+
+      .cal-date-num {
+        font-size: 11px;
+      }
+
+      .appt-chip {
+        font-size: 9px;
+        padding: 2px 3px;
+      }
+
+      .chip-actions {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 0 12px;
+      }
+
+      .btn-book span {
+        display: none;
+      }
+
+      .modal-box {
+        padding: 18px 14px 16px;
+      }
+
+      .appt-table th,
+      .appt-table td {
+        padding: 8px 6px;
+        font-size: 12px;
+      }
+
+      .dashboard-card {
+        padding: 14px;
+      }
+    }
